@@ -10,7 +10,7 @@ return {
         local ensure_installed = {
             'lua', 'vue', 'javascript', 'typescript', 'tsx', 'c', 'cpp', 'html',
             'css', 'python', 'json', 'php', 'graphql', 'dockerfile',
-            'elixir', 'heex',
+            'elixir', 'heex', 'eex', 'rust', 'markdown', 'markdown_inline', 'toml', 'yaml',
         }
 
         -- Download/compile any parsers that are not installed yet (async).

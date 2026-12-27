@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
 
-# Launch worktree-tui in a popup. Bound to <prefix>+g in tmux and to
-# <prefix>+t in Herdr; both open it in a centred popup. Neither popup
-# inherits the interactive shell's PATH, so resolve the binary explicitly.
-#
-# Still reachable as `tmux-worktrees` through a symlink, which is the name
-# ~/.tmux.conf binds.
+# Shared launcher for prefix+t popups in tmux and Herdr.
+# Resolve the binary even when the popup has a minimal PATH.
 
 set -uo pipefail
 

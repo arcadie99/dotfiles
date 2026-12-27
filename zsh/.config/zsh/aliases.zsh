@@ -27,8 +27,9 @@ alias dotfiles='cd ~/.dotfiles'
 alias dots='cd ~/.dotfiles'
 
 # Neovim with icon variants
-alias nv='nvim'                      # Neovim with Nerd Font icons (default)
+alias nv='nvim'                      # Neovim with plain Unicode icons (default, works in Terminal.app)
 alias nva='NVIM_USE_ASCII=1 nvim'    # Neovim with ASCII-only icons
+alias nvn='NVIM_NERD_FONT=1 nvim'     # Neovim with Nerd Font icons (needs patched font)
 
 # personal
 # work

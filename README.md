@@ -6,8 +6,8 @@ Personal dotfiles managed with GNU Stow, inspired by ThePrimeagen's setup.
 
 - **zsh** - Zsh configuration (PATH, aliases, environment variables)
 - **nvim** - Neovim configuration (Lua-based with lazy.nvim)
-- **tmux** - Tmux configuration with Catppuccin theme
-- **scripts** - Custom shell scripts (tmux-sessionizer, tmux-windowizer, tmux-cht.sh, tmux-worktrees, tmux-compose)
+- **tmux** - Tmux configuration with Tokyo Night theme
+- **scripts** - Custom shell scripts (tmux-sessionizer, tmux-windowizer, tmux-cht.sh, worktree-tui-popup, tmux-compose)
 - **tools** - Manifest of external binaries (not a stow package - see [Tools](#-tools))
 
 ## 🚀 Installation
@@ -46,7 +46,7 @@ stow tmux      # Install Tmux config only
 stow scripts   # Install scripts only
 
 # Or install all at once
-stow zsh nvim tmux scripts
+stow zsh nvim tmux herdr scripts ghostty fd
 ```
 
 
@@ -75,16 +75,16 @@ credential helper - `gh auth login` provides one.
 ### worktree-tui
 
 A dashboard for git worktrees across projects, with the status of the AI agent
-sessions in each. Bound to <kbd>prefix</kbd>+<kbd>g</kbd>, which opens it in a
-centred tmux popup:
+sessions in each. Bound to <kbd>prefix</kbd>+<kbd>t</kbd>, which opens it in a
+centred popup in tmux and Herdr:
 
 ```tmux
-bind-key g display-popup -E -w 90% -h 85% \
+bind-key t display-popup -E -w 90% -h 85% \
     -b rounded -S 'fg=#89b4fa' -T ' worktree-tui ' \
-    "$HOME/.local/scripts/tmux-worktrees"
+    "$HOME/.local/scripts/worktree-tui-popup"
 ```
 
-The popup is ephemeral (`-E`) - quitting the tool closes it. `tmux-worktrees` is a
+The popup is ephemeral (`-E`) - quitting the tool closes it. `worktree-tui-popup` is a
 launcher that resolves the binary, since a popup does not inherit the interactive
 shell's PATH.
 
@@ -198,3 +198,17 @@ stow zsh
 
 - [ThePrimeagen's dotfiles](https://github.com/ThePrimeagen/.dotfiles)
 - [GNU Stow guide](https://www.gnu.org/software/stow/)
+
+### Herdr and local Worktree TUI setup
+
+`herdr/.config/herdr/config.toml` supplies the `prefix+t` popup binding.
+Back up any existing regular `~/.config/herdr/config.toml` before stowing
+`herdr`; preserve your personal settings when merging configurations.
+Use an existing worktree-tui binary or install it separately. Reload tmux
+with `tmux source-file ~/.tmux.conf` and Herdr with `herdr server reload-config`.
+The default prefix in both is Ctrl+b. Quit the dashboard with `q`.
+
+Projects live in `~/.config/worktree-tui/config.yaml`; add projects with `a`
+in the dashboard. This mutable file is intentionally not managed by Stow.
+
+Back up existing ~/.zshrc and Herdr settings before installing. Optional machine-specific interactive settings belong in ~/.zshrc.local outside this repo. Starship and JetBrainsMono Nerd Font are optional. On macOS check for a competing Ghostty config under Library/Application Support.

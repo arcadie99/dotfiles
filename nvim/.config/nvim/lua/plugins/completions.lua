@@ -11,6 +11,7 @@ return {
 			keymap = { preset = "default" },
 			appearance = {
 				nerd_font_variant = "mono",
+				kind_icons = require("icons").mode ~= "nerd" and require("icons").kinds or nil,
 			},
 			completion = {
 				menu = { border = "rounded" },

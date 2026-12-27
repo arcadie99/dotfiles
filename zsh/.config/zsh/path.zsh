@@ -16,8 +16,8 @@ export PATH="$PATH:$HOME/.local/bin"
 export GOPRIVATE="github.com/arcadie99/*"
 
 # Herd Lite (PHP)
-export PATH="/Users/roscaarcadie/.config/herd-lite/bin:$PATH"
-export PHP_INI_SCAN_DIR="/Users/roscaarcadie/.config/herd-lite/bin:$PHP_INI_SCAN_DIR"
+export PATH="$HOME/.config/herd-lite/bin:$PATH"
+export PHP_INI_SCAN_DIR="$HOME/.config/herd-lite/bin:$PHP_INI_SCAN_DIR"
 
 # LM Studio
-export PATH="$PATH:/Users/roscaarcadie/.lmstudio/bin"
+export PATH="$PATH:$HOME/.lmstudio/bin"

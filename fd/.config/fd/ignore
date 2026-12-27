@@ -1,0 +1,6 @@
+# Global ignores for fd (also used by fzf ctrl+t / alt+c and telescope)
+target/
+node_modules/
+.venv/
+__pycache__/
+.DS_Store

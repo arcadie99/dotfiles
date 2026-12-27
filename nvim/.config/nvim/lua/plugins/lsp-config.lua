@@ -13,7 +13,8 @@ return {
                 -- alongside intelephense on the same PHP files
                 ensure_installed = {
                     "lua_ls", "ts_ls", "clangd", "intelephense", "elixirls", "vue_ls",
-                    "pyright", "tailwindcss", "cssls", "html", "jsonls", "dockerls",
+                    "pyright", "tailwindcss", "cssls", "html", "jsonls", "dockerls", "marksman",
+                    "rust_analyzer",
                 }
             })
         end,
@@ -50,11 +51,13 @@ return {
                 "html",
                 "jsonls",
                 "dockerls",
+                "marksman",
+                "rust_analyzer",
             })
 
-            vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
-            vim.keymap.set("n", "gd", vim.lsp.buf.definition, {})
-            vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, {})
+            vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "LSP hover" })
+            vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
+            vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Code action" })
 
             vim.keymap.set("n", "<leader>ci", function()
                 vim.lsp.buf.code_action({

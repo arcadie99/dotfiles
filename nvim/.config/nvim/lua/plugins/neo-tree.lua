@@ -34,7 +34,7 @@ return {
 				},
 			})
 
-			vim.keymap.set("n", "<leader>nn", ":Neotree reveal <CR>")
+			vim.keymap.set("n", "<leader>nn", ":Neotree reveal <CR>", { desc = "Reveal file in tree" })
 		end,
 	},
 	{
@@ -45,12 +45,13 @@ return {
 
 			require("lualine").setup({
 				options = {
+					theme = "tokyonight",
 					section_separators = { left = icons.misc.separator, right = icons.misc.separator },
 					component_separators = { left = icons.misc.separator, right = icons.misc.separator },
 				},
 				sections = {
 					lualine_a = { "mode" },
-					lualine_b = { "branch", "diff" },
+					lualine_b = { { "branch", icon = icons.misc.branch }, "diff" },
 					lualine_c = { "filename" },
 					lualine_x = {
 						{
@@ -63,8 +64,8 @@ return {
 							},
 						},
 						"encoding",
-						"fileformat",
-						"filetype",
+						{ "fileformat", symbols = { unix = "LF", dos = "CRLF", mac = "CR" } },
+						{ "filetype", icon_enabled = icons.mode == "nerd" },
 					},
 					lualine_y = { "progress" },
 					lualine_z = { "location" },

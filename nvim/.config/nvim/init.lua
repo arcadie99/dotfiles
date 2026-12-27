@@ -25,3 +25,4 @@ local opts = {
 require("vim-basic-config")
 require("lazy").setup("plugins", opts)
 
+require("frontmatter").setup()

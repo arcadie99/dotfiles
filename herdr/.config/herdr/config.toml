@@ -1,0 +1,39 @@
+onboarding = false
+
+# Catppuccin — Mocha on dark, Latte on light (matches the Obsidian vaults)
+[theme]
+name = "tokyo-night"
+auto_switch = false
+dark_name = "catppuccin"
+light_name = "catppuccin-latte"
+
+[theme.custom.dark]
+accent = "#cba6f7"
+
+[theme.custom.light]
+accent = "#8839ef"
+
+[ui]
+pane_borders = "always"
+pane_outer_borders = true
+show_agent_labels_on_pane_borders = true
+agent_panel_sort = "priority"
+status_indicators = "symbols"
+
+[ui.toast]
+delivery = "herdr"
+
+[session]
+resume_agents_on_restore = true
+startup_per_agent_delay_ms = 100
+
+# Shared worktree dashboard (same shortcut as tmux).
+[[keys.command]]
+key = "prefix+t"
+type = "popup"
+command = '"$HOME/.local/scripts/worktree-tui-popup"'
+width = "90%"
+height = "85%"
+
+[ui.sound]
+enabled = false

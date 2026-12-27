@@ -1,0 +1,114 @@
+# Starship prompt — plain Unicode only (no Nerd Font), 256-color safe for Terminal.app
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+command_timeout = 500
+
+format = """
+[╭─](238) $username$hostname$directory$git_branch$git_commit$git_state$git_status$python$nodejs$golang$rust$php$docker_context$cmd_duration$jobs
+[╰─](238)$status$character"""
+
+right_format = '$time'
+
+[character]
+success_symbol = '[❯](bold 114)'
+error_symbol = '[❯](bold 203)'
+vimcmd_symbol = '[❮](bold 221)'
+
+[status]
+disabled = false
+format = '[$symbol$status](bold 203) '
+symbol = '✘ '
+success_symbol = ''
+not_found_symbol = '? '
+sigint_symbol = '⏻ '
+signal_symbol = 'ϟ '
+
+[username]
+show_always = false
+format = '[$user](bold 117)[@](238)'
+
+[hostname]
+ssh_only = true
+format = '[$hostname](bold 117) [·](238) '
+
+[directory]
+style = 'bold 75'
+format = '[$path]($style)[$read_only]($read_only_style) '
+truncation_length = 3
+truncation_symbol = '…/'
+truncate_to_repo = true
+home_symbol = '~'
+read_only = ' 🔒'
+read_only_style = '203'
+
+[git_branch]
+symbol = ''
+format = '[·](238) [$symbol$branch(:$remote_branch)]($style) '
+style = 'bold 141'
+
+[git_commit]
+format = '[\($hash$tag\)]($style) '
+style = '109'
+tag_disabled = false
+tag_symbol = ' ★ '
+
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+style = 'bold 221'
+conflicted = '[=${count}](bold 203) '
+ahead = '[⇡${count}](114)'
+behind = '[⇣${count}](203)'
+diverged = '[⇕](bold 203)[⇡${ahead_count}](114)[⇣${behind_count}](203)'
+untracked = '[?${count}](117) '
+stashed = '[≡${count}](245) '
+modified = '[!${count}](221) '
+staged = '[+${count}](114) '
+renamed = '[»${count}](141) '
+deleted = '[✘${count}](203) '
+
+[git_state]
+format = '[$state( $progress_current/$progress_total)]($style) '
+style = 'bold 203'
+
+[cmd_duration]
+min_time = 2000
+format = '[·](238) [⏱ $duration]($style) '
+style = '221'
+
+[jobs]
+symbol = '✦'
+format = '[·](238) [$symbol$number]($style) '
+style = 'bold 141'
+number_threshold = 1
+
+[time]
+disabled = false
+format = '[$time]($style)'
+time_format = '%H:%M'
+style = '238'
+
+[python]
+symbol = 'py '
+format = '[·](238) [$symbol$version( \($virtualenv\))]($style) '
+style = '221'
+[nodejs]
+symbol = 'node '
+format = '[·](238) [$symbol$version]($style) '
+style = '114'
+[golang]
+symbol = 'go '
+format = '[·](238) [$symbol$version]($style) '
+style = '117'
+[rust]
+symbol = 'rs '
+format = '[·](238) [$symbol$version]($style) '
+style = '203'
+[php]
+symbol = 'php '
+format = '[·](238) [$symbol$version]($style) '
+style = '141'
+[docker_context]
+symbol = 'docker '
+format = '[·](238) [$symbol$context]($style) '
+style = '75'

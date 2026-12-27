@@ -1,13 +1,10 @@
+-- Kept available on demand (:colorscheme onedark); tokyonight.lua is the default theme
 return {
 	"olimorris/onedarkpro.nvim",
-	priority = 1000,
-	config = function()
-		require("onedarkpro").setup({
-			options = {
-				transparency = true,
-			},
-		})
-
-		vim.cmd.colorscheme("onedark")
-	end,
+	lazy = true,
+	opts = {
+		options = {
+			transparency = true,
+		},
+	},
 }

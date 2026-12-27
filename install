@@ -20,8 +20,13 @@ PACKAGES=(
     "zsh"
     "nvim"
     "tmux"
+    "herdr"
     "scripts"
+    "ghostty"
+    "fd"
 )
+
+stow --simulate --restow "${PACKAGES[@]}"
 
 # Function to stow a package
 stow_package() {

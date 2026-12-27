@@ -10,7 +10,7 @@ if (( $# == 1 )); then
     selected=$1
 else
     roots=()
-    for root in "$HOME/Developer/github" "$HOME/Developer/mit-dev/code" "$HOME" "$HOME/Developer"; do
+    for root in "$HOME/Developer/github" "${TMUX_WORK_ROOT:-$HOME/Developer/work}" "$HOME" "$HOME/Developer"; do
         [[ ! -d $root ]] || roots+=("$root")
     done
     selected=$(find "${roots[@]}" -mindepth 1 -maxdepth 1 -type d | sort -u | fzf) || exit 0
@@ -23,10 +23,14 @@ name=${name%_}
 digest=$(printf '%s' "$selected" | shasum -a 256)
 selected_name="${name:-project}-${digest:0:12}"
 
+# Find by directory, not name: a session renamed with prefix+$ is still this project.
+target=$(tmux list-sessions -F '#{session_id} #{session_path}' 2>/dev/null |
+    awk -v p="$selected" '{ id = $1; sub(/^[^ ]+ /, "") } $0 == p { print id; exit }') || true
+if [[ -z $target ]]; then
+    target="=$selected_name"
+    tmux has-session -t "$target" 2>/dev/null || tmux new-session -ds "$selected_name" -c "$selected"
+fi
 if [[ -z ${TMUX:-} ]]; then
-    exec tmux new-session -A -s "$selected_name" -c "$selected"
+    exec tmux attach-session -t "$target"
 fi
-if ! tmux has-session -t "=$selected_name" 2>/dev/null; then
-    tmux new-session -ds "$selected_name" -c "$selected"
-fi
-exec tmux switch-client -t "=$selected_name"
+exec tmux switch-client -t "$target"
